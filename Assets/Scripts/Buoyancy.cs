@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class Buoyancy : MonoBehaviour
@@ -29,6 +28,7 @@ public class Buoyancy : MonoBehaviour
             
         // Apply the buoyancy force
         Rigidbody.AddForceAtPosition(force, transform.position + transform.up * 2, ForceMode.Acceleration);
+
     }
 
     public void OnDrawGizmosSelected()

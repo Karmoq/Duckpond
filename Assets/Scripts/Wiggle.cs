@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Wiggle : MonoBehaviour
 {
-    public Rigidbody Rigidbody;
+    public Transform TransformToWiggle; // The transform to apply the wiggle effect to
     public Vector3 WiggleStrength = Vector3.one * 0.1f; // Strength of the wiggle effect
     public Vector3 WiggleFrequency = Vector3.one * 1f; // Frequency of the wiggle effect
 
@@ -20,6 +20,6 @@ public class Wiggle : MonoBehaviour
         var yRotation = Mathf.Cos(Time.time * WiggleFrequency.y + RandomOffset.y) * WiggleStrength.y;
         var zRotation = Mathf.Sin(Time.time * WiggleFrequency.z + RandomOffset.z) * WiggleStrength.z;
 
-        Rigidbody.angularVelocity = new Vector3(xRotation, yRotation, zRotation);
+        TransformToWiggle.transform.localRotation = Quaternion.Euler(xRotation, yRotation, zRotation);
     }
 }
