@@ -1230,7 +1230,7 @@ MonoBehaviour:
   TargetThreshold: 0.1
   WanderSpeed: 0.2
   PauseTime: 2
-  WaitTimer: 5
+  WaitTimer: 3
   AngleThreshold: 10
   HookTransform: {fileID: 353334498927329890}
 --- !u!1 &9001617801522632348
