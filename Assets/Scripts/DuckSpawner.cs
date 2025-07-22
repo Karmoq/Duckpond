@@ -18,7 +18,7 @@ public class DuckSpawner : MonoBehaviour
     }
     
     [Button]
-    public GameObject SpawnDuck()
+    public Duck SpawnDuck()
     {
         if (DuckPrefab == null)
         {
@@ -36,7 +36,7 @@ public class DuckSpawner : MonoBehaviour
 
         var rotation = Quaternion.Euler(Random.Range(-10, 10), Random.Range(0, 360), Random.Range(-10, 10));
         
-        return Instantiate(DuckPrefab, position, rotation);
+        return Instantiate(DuckPrefab, position, rotation).GetComponent<Duck>();
     }
 
     public void OnDrawGizmosSelected()
