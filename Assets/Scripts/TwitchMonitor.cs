@@ -51,9 +51,15 @@ public class TwitchMonitor : MonoBehaviour
             var networkStream = _tcpClient.GetStream();
             _streamReader = new StreamReader(networkStream);
             _streamWriter = new StreamWriter(networkStream);
-
+            
             _streamWriter.WriteLine($"PASS oauth:{accessToken}");
             _streamWriter.WriteLine($"NICK {twitchConfig.UserName}");
+
+            // Request capitalizations
+            _streamWriter.WriteLine($"CAP REQ :twitch.tv/tags");
+            _streamWriter.WriteLine($"CAP REQ :twitch.tv/commands");
+            _streamWriter.WriteLine($"CAP REQ :twitch.tv/membership");
+            
             _streamWriter.WriteLine($"JOIN #{twitchConfig.ChannelName}");
 
             _streamWriter.Flush();
@@ -70,14 +76,31 @@ public class TwitchMonitor : MonoBehaviour
 
                 Debug.Log($"Raw IRC: {message}");
 
+                string displayName = null;
+                if (message.StartsWith("@"))
+                {
+                    int tagEnd = message.IndexOf(" ");
+                    string tagSection = message.Substring(1, tagEnd - 1);
+                    
+                    var tags = tagSection.Split(';');
+                    foreach (var tag in tags)
+                    {
+                        var kv = tag.Split('=');
+                        if (kv.Length == 2 && kv[0] == "display-name")
+                        {
+                            displayName = kv[1];
+                            break;
+                        }
+                    }
+                }
+                
                 if (message.Contains("PRIVMSG"))
                 {
-                    string sender = message.Substring(1, message.IndexOf("!", StringComparison.Ordinal) - 1);
                     string chatMessage = message.Substring(message.IndexOf(":", 1, StringComparison.Ordinal) + 1);
                     
                     EnqueueMessage(() =>
                     {
-                        OnMessageReceived?.Invoke(sender, chatMessage);
+                        OnMessageReceived?.Invoke(displayName, chatMessage);
                     });
                 }
             }
