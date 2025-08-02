@@ -4,11 +4,7 @@ using UnityEngine;
 
 public class TwitchConfig
 {
-    public string UserName = string.Empty;
-    public string ClientID = string.Empty;
-    public string ClientSecret = string.Empty;
-    public string RefreshToken = string.Empty;
-
+    public static string BOT_NAME = "karmoqsduckpond";
     public string ChannelName;
 
     public static string Path => $"{Application.dataPath}/twitch_config.json";
@@ -16,10 +12,15 @@ public class TwitchConfig
     private static TwitchConfig _instance;
     public static TwitchConfig Instance => _instance ??= LoadConfig();
 
-    public static void SaveConfig(TwitchConfig config)
+
+    public void SaveConfig() => SaveConfig(this);
+    
+    public static void SaveConfig(TwitchConfig config = null)
     {
+        config ??= Instance;      
+        
         var bytes = SerializationUtility.SerializeValue(config, DataFormat.JSON);
-        System.IO.File.WriteAllBytes(Path, bytes);
+        File.WriteAllBytes(Path, bytes);
         
         _instance = config; // Update the instance to the new config
     }
@@ -29,7 +30,7 @@ public class TwitchConfig
         if (!File.Exists(Path))
             SaveConfig(new TwitchConfig());
         
-        var bytes = System.IO.File.ReadAllBytes(Path);
+        var bytes = File.ReadAllBytes(Path);
         return SerializationUtility.DeserializeValue<TwitchConfig>(bytes, DataFormat.JSON);
     }
 }

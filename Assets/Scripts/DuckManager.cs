@@ -5,20 +5,19 @@ public class DuckManager : MonoBehaviour
 {
     private static readonly Dictionary<string, Duck> _ducks = new();
 
-    public TwitchMonitor TwitchMonitor;
     public DuckSpawner DuckSpawner;
 
     public void OnEnable()
     {
-        TwitchMonitor.OnMessageReceived += HandleTwitchMessageReceived;
+        TwitchManager.Instance.OnChatMessageReceived += HandleChatMessageReceived;
     }
     
     public void OnDisable()
     {
-        TwitchMonitor.OnMessageReceived -= HandleTwitchMessageReceived;
+        TwitchManager.Instance.OnChatMessageReceived -= HandleChatMessageReceived;
     }
 
-    private void HandleTwitchMessageReceived(string userName, string message)
+    private void HandleChatMessageReceived(string userName, string message)
     {
         if (_ducks.ContainsKey(userName))
             return;
@@ -28,5 +27,15 @@ public class DuckManager : MonoBehaviour
         newDuck.TwitchName = userName;
         
         _ducks.Add(userName, newDuck);
+    }
+
+    public void ResetDucks()
+    {
+        foreach (var duck in _ducks)
+        {
+            Destroy(duck.Value.gameObject);
+        }
+        
+        _ducks.Clear();
     }
 }
